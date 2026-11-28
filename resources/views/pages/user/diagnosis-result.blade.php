@@ -175,15 +175,20 @@
 
                             @if(!empty($guide['first_aid_steps']))
                                 <div>
-                                    <div class="font-bold text-emerald-800 mb-1.5 flex items-center gap-1.5">
+                                    <div class="font-bold text-emerald-800 mb-2 flex items-center gap-1.5">
                                         <svg class="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                                         </svg>
-                                        Langkah Penanganan Awal yang Dianjurkan:
+                                        Solusi Penanganan Awal yang Dianjurkan:
                                     </div>
-                                    <ul class="list-disc list-inside space-y-1 text-slate-700 pl-2 leading-relaxed">
-                                        @foreach($guide['first_aid_steps'] as $step)
-                                            <li>{{ $step }}</li>
+                                    <ul class="space-y-2 text-slate-700 pl-1 leading-relaxed">
+                                        @foreach($guide['first_aid_steps'] as $idx => $step)
+                                            <li class="flex items-start gap-2.5">
+                                                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5 border border-emerald-200">
+                                                    {{ chr(97 + $idx) }}
+                                                </span>
+                                                <span class="text-xs sm:text-sm">{{ $step }}</span>
+                                            </li>
                                         @endforeach
                                     </ul>
                                 </div>

@@ -48,6 +48,7 @@ Route::middleware(['auth', 'role:ADMIN_PAKAR'])->prefix('admin')->name('admin.')
     Route::get('/penyakit', [AdminDashboardController::class, 'diseases'])->name('diseases');
     Route::get('/gejala', [AdminDashboardController::class, 'symptoms'])->name('symptoms');
     Route::get('/aturan', [AdminDashboardController::class, 'rules'])->name('rules');
+    Route::get('/riwayat-diagnosis', [AdminDashboardController::class, 'diagnosisHistory'])->name('diagnosis-history');
     Route::get('/diagnosis', [AdminDashboardController::class, 'diagnoses'])->name('diagnoses');
     Route::get('/penanganan', [AdminDashboardController::class, 'careGuides'])->name('care-guides');
     Route::get('/pengguna', [AdminDashboardController::class, 'users'])->name('users');

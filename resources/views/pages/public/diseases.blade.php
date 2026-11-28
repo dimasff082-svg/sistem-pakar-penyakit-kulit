@@ -90,13 +90,37 @@
                         </div>
 
                         @if($careGuide)
-                            <div class="space-y-2 text-xs text-slate-700">
-                                <div class="font-bold text-slate-900 text-sm">{{ $careGuide->title }}</div>
-                                <p class="leading-relaxed">{{ $careGuide->summary }}</p>
+                            <div class="space-y-3 text-xs text-slate-700">
+                                <div>
+                                    <div class="font-bold text-slate-900 text-sm">{{ $careGuide->title }}</div>
+                                    <p class="leading-relaxed text-slate-600 mt-1">{{ $careGuide->summary }}</p>
+                                </div>
+
+                                @if(!empty($careGuide->first_aid_steps))
+                                    <div class="p-3.5 rounded-xl bg-white/90 border border-teal-200/60 shadow-2xs space-y-2">
+                                        <div class="font-bold text-teal-900 text-xs flex items-center gap-1.5">
+                                            <svg class="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                            </svg>
+                                            Solusi & Langkah Penanganan Awal yang Dianjurkan:
+                                        </div>
+                                        <ul class="space-y-1.5 text-xs text-slate-700 pl-1 leading-relaxed">
+                                            @foreach($careGuide->first_aid_steps as $idx => $step)
+                                                <li class="flex items-start gap-2">
+                                                    <span class="w-4 h-4 rounded-full bg-primary/10 text-primary font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                                                        {{ chr(97 + $idx) }}
+                                                    </span>
+                                                    <span>{{ $step }}</span>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endif
+
                                 <div class="pt-2 border-t border-slate-200/60 flex flex-wrap items-center gap-3 text-[11px] text-slate-500">
-                                    <span>Reviewer: <strong class="text-slate-800">{{ $careGuide->reviewer_name }}</strong> ({{ $careGuide->reviewer_credentials }})</span>
+                                    <span>Reviewer Medis: <strong class="text-slate-800">{{ $careGuide->reviewer_name }}</strong> ({{ $careGuide->reviewer_credentials }})</span>
                                     <span>•</span>
-                                    <span>Tanggal: {{ $careGuide->reviewed_at?->translatedFormat('d F Y') }}</span>
+                                    <span>Tanggal Telaah: {{ $careGuide->reviewed_at?->translatedFormat('d F Y') }}</span>
                                 </div>
                             </div>
                         @else

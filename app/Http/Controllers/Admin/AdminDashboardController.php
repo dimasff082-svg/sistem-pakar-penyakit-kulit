@@ -146,6 +146,14 @@ class AdminDashboardController extends Controller
     }
 
     /**
+     * Riwayat Diagnosis Pengguna (Setiap Pengguna yang Memiliki Akun)
+     */
+    public function diagnosisHistory(): View
+    {
+        return view('pages.admin.diagnosis-history');
+    }
+
+    /**
      * H13 - Solusi Penanganan & Workflow
      */
     public function careGuides(): View

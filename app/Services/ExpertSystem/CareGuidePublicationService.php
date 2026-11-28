@@ -14,6 +14,50 @@ use Illuminate\Validation\ValidationException;
 class CareGuidePublicationService
 {
     /**
+     * @param User $actor
+     * @param array{
+     *     disease_id: int,
+     *     version?: int,
+     *     title: string,
+     *     summary: string,
+     *     first_aid_steps: list<string>,
+     *     avoid_steps: list<string>,
+     *     seek_care_guidance: string,
+     *     emergency_notice: string,
+     *     source_ids?: list<int>,
+     *     authored_by?: string
+     * } $data
+     * @return CareGuide
+     */
+    public function createDraft(User $actor, array $data): CareGuide
+    {
+        return DB::transaction(function () use ($actor, $data): CareGuide {
+            $sourceIds = $data['source_ids'] ?? [];
+            unset($data['source_ids']);
+
+            $guide = CareGuide::create(array_merge($data, [
+                'status' => CareGuideStatus::Draft,
+                'authored_by' => $data['authored_by'] ?? $actor->name,
+            ]));
+
+            if (!empty($sourceIds)) {
+                $guide->sources()->sync($sourceIds);
+            }
+
+            AuditLog::create([
+                'actor_id' => $actor->id,
+                'action' => 'CREATE_CARE_GUIDE',
+                'entity' => CareGuide::class,
+                'entity_id' => (string) $guide->id,
+                'after_json' => $guide->fresh()->toArray(),
+                'reason' => "Pembuatan draf panduan penanganan awal untuk penyakit ID: {$guide->disease_id}",
+            ]);
+
+            return $guide;
+        });
+    }
+
+    /**
      * @param CareGuide $guide
      * @param User $actor
      * @param array{
@@ -174,6 +218,27 @@ class CareGuidePublicationService
             ]);
 
             return $guide;
+        });
+    }
+
+    /**
+     * Delete care guide.
+     */
+    public function delete(CareGuide $guide, User $actor): void
+    {
+        DB::transaction(function () use ($guide, $actor): void {
+            $before = $guide->toArray();
+            $guideId = $guide->id;
+            $guide->delete();
+
+            AuditLog::create([
+                'actor_id' => $actor->id,
+                'action' => 'DELETE_CARE_GUIDE',
+                'entity' => CareGuide::class,
+                'entity_id' => (string) $guideId,
+                'before_json' => $before,
+                'reason' => "Penghapusan panduan penanganan ID {$guideId}",
+            ]);
         });
     }
 }

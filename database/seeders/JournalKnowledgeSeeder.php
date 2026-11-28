@@ -243,13 +243,14 @@ class JournalKnowledgeSeeder extends Seeder
             // Seed Care Guide Drafts with status DRAFT (waiting for clinical approval)
             $careGuidesDraft = [
                 'P01' => [
-                    'title' => 'Panduan Edukasi Awal Indikasi Cacar (Draf)',
-                    'summary' => 'Draf panduan penanganan awal untuk indikasi cacar. Publikasi ditahan hingga ada konfirmasi jenis cacar dan verifikasi klinis.',
+                    'title' => 'Panduan Edukasi & Solusi Penanganan Cacar',
+                    'summary' => 'Solusi penanganan awal dan perawatan mandiri yang dianjurkan saat terindikasi penyakit cacar.',
                     'first_aid_steps' => [
-                        'Jaga kuku tetap pendek dan bersih untuk mencegah luka infeksi sekunder akibat garukan.',
-                        'Istirahat cukup dan konsumsi cairan yang cukup.',
-                        'Gunakan pakaian longgar berbahan katun yang lembut dan menyerap keringat.',
-                        'Kompres dingin atau mandi air suam kuku bila rasa gatal sangat mengganggu.',
+                        'Kompres dingin',
+                        'Kenakan sarung tangan',
+                        'Tinggal dalam rumah',
+                        'Istirahat yang cukup',
+                        'Menjaga kebersihan',
                     ],
                     'avoid_steps' => [
                         'Jangan menggaruk lenting cacar karena dapat memicu bekas luka permanen dan infeksi bakteri.',
@@ -263,12 +264,11 @@ class JournalKnowledgeSeeder extends Seeder
                     'sources' => ['cdc_chickenpox'],
                 ],
                 'P02' => [
-                    'title' => 'Panduan Edukasi Awal Indikasi Kudis / Skabies (Draf)',
-                    'summary' => 'Panduan awal untuk mencegah penularan kudis kepada anggota keluarga lain dan menjaga kebersihan pakaian.',
+                    'title' => 'Panduan Edukasi & Solusi Penanganan Kudis',
+                    'summary' => 'Solusi penanganan awal dan tindakan higienitas untuk mencegah penularan serta meredakan gejala kudis (skabies).',
                     'first_aid_steps' => [
-                        'Cuci pakaian, sprei, dan handuk yang digunakan dalam 3 hari terakhir dengan air panas (minimal 60°C).',
-                        'Simpan barang yang tidak dapat dicuci dalam kantong plastik tertutup selama minimal 72 jam.',
-                        'Hindari kontak kulit langsung dengan orang lain di rumah sampai mendapatkan pengobatan.',
+                        'Menjaga kesehatan pribadi',
+                        'Jaga kebersihan lingkungan',
                     ],
                     'avoid_steps' => [
                         'Jangan saling meminjamkan pakaian, handuk, atau tempat tidur dengan orang lain.',
@@ -282,12 +282,13 @@ class JournalKnowledgeSeeder extends Seeder
                     'sources' => ['cdc_scabies_prev', 'cdc_scabies_treat'],
                 ],
                 'P03' => [
-                    'title' => 'Panduan Edukasi Awal Indikasi Panu (Draf)',
-                    'summary' => 'Panduan penanganan kebersihan kulit untuk infeksi jamur permukaan.',
+                    'title' => 'Panduan Edukasi & Solusi Penanganan Panu',
+                    'summary' => 'Solusi penanganan awal dan pencegahan infeksi jamur permukaan (pityriasis versicolor).',
                     'first_aid_steps' => [
-                        'Jaga kulit tetap kering dan bersih, terutama setelah berolahraga atau berkeringat.',
-                        'Gunakan pakaian yang longgar dan menyerap keringat.',
-                        'Ganti pakaian segera jika basah atau berkeringat.',
+                        'Mengeringkan tubuh dan rajin melap keringat',
+                        'Tidak berbagi barang pribadi',
+                        'Menggunakan alas kaki kalu berjalan',
+                        'Membilas tubuh dengan sabun antiseptik setelah selesai berenang',
                     ],
                     'avoid_steps' => [
                         'Hindari membiarkan pakaian lembap menempel di kulit dalam waktu lama.',
@@ -301,12 +302,12 @@ class JournalKnowledgeSeeder extends Seeder
                     'sources' => ['nhs_pityriasis'],
                 ],
                 'P04' => [
-                    'title' => 'Panduan Edukasi Awal Indikasi Kutu Air (Draf)',
-                    'summary' => 'Panduan kebersihan kaki dan sela jari untuk mengatasi kelembapan dan infeksi jamur.',
+                    'title' => 'Panduan Edukasi & Solusi Penanganan Kutu Air',
+                    'summary' => 'Solusi perawatan kebersihan kaki dan sela jari untuk mengatasi infeksi jamur tinea pedis.',
                     'first_aid_steps' => [
-                        'Cuci kaki dengan sabun lembut setiap hari dan keringkan sela-sela jari kaki secara menyeluruh dengan handuk bersih khusus.',
-                        'Gunakan kaus kaki bersih berbahan katun dan ganti minimal sekali sehari.',
-                        'Gunakan alas kaki yang memiliki ventilasi baik di tempat umum yang lembap (kolam renang, ruang ganti).',
+                        'Tetap Menjaga kaki dan sela kaki agar selalu kering',
+                        'Saat berapada di kamar mandi, kolam renang selalu menggunakan sendal.',
+                        'Kaus kaki diganti sekali sehari',
                     ],
                     'avoid_steps' => [
                         'Jangan memakai sepatu sempit atau lembap secara berulang.',
@@ -320,12 +321,13 @@ class JournalKnowledgeSeeder extends Seeder
                     'sources' => ['nhs_athletes_foot'],
                 ],
                 'P05' => [
-                    'title' => 'Panduan Edukasi Awal Indikasi Bisul (Draf)',
-                    'summary' => 'Langkah pertolongan pertama penanganan benjolan bisul menggunakan kompres hangat.',
+                    'title' => 'Panduan Edukasi & Solusi Penanganan Bisul',
+                    'summary' => 'Solusi penanganan awal bisul untuk meredakan nyeri dan mempercepat penyembuhan infeksi bakteri folikel rambut.',
                     'first_aid_steps' => [
-                        'Kompres bisul dengan kain bersih yang dibasahi air hangat selama 10–15 menit, 3–4 kali sehari.',
-                        'Cuci tangan dengan sabun dan air mengalir sebelum dan sesudah menyentuh area sekitar bisul.',
-                        'Tutup bisul dengan kassa steril kering jika mulai mengeluarkan nanah agar tidak menular.',
+                        'Mengompres bisul dengan air hangat. Lakukanlah setidaknya tiga kali sehari. Langkah ini akan mengurangi rasa sakit sekaligus mendorong nanah untuk berkumpul di puncak benjolan. Bersihkan bisul yang pecah dengan kain kasa beserta alkohol dan sabun anti-bakteri.',
+                        'Jangan lupa untuk membubuhkan obat oles dan membungkus bisul yang pecah dengan kain kasa steril.',
+                        'Gantilah perban sesering mungkin (dua hingga tiga kali sehari).',
+                        'Cucilah tangan menggunakan sabun sebelum dan sesudah mengobati bisul.',
                     ],
                     'avoid_steps' => [
                         'JANGAN PERNAH memencet, menusuk, atau membedah bisul sendiri karena dapat menyebarkan bakteri ke aliran darah.',
